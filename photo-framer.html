@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ដាក់ស៊ុមរូបថត</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--carrot:#d97757;--bg:#f3f4f6;--sf:#fff;--ink:#1a2030;--mute:#59616f;--line:#d9dce2;--ac:#28479a;--acx:#fff;--chk1:#dde0e5;--chk2:#f1f2f4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13161b;--sf:#1a1e25;--ink:#e8ebf0;--mute:#97a0ac;--line:#2b313a;--ac:#8aa8f2;--acx:#0d1630;--chk1:#242a33;--chk2:#2c333d}}
+:root[data-theme="dark"]{--bg:#13161b;--sf:#1a1e25;--ink:#e8ebf0;--mute:#97a0ac;--line:#2b313a;--ac:#8aa8f2;--acx:#0d1630;--chk1:#242a33;--chk2:#2c333d}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Google Sans","Noto Sans Khmer","Khmer OS",system-ui,sans-serif}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;max-width:1320px;margin:0 auto;min-height:100vh}
+.stagecol{padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+h1{font-size:24px;line-height:1.4;margin:0}
+.sub{margin:0;color:var(--mute);max-width:60ch}
+.stage{background:var(--sf);border:1px solid var(--line);border-radius:4px;padding:24px;display:flex;justify-content:center;align-items:center;min-height:260px}
+#cv{max-width:100%;max-height:64vh;width:auto;height:auto;outline:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.meta{color:var(--mute);font-size:14px}
+.pair{display:flex;gap:8px}
+.lib{border-top:1px solid var(--line);padding-top:16px}
+.libhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.libhead h2{margin:0}
+.drop{margin-top:12px;border:1px dashed var(--line);border-radius:4px;padding:16px;color:var(--mute);font-size:14px}
+.drop.on{border-color:var(--ac);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px;max-height:320px;overflow:auto}
+.th{position:relative;aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:var(--line);cursor:pointer}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th[aria-current=true]{border-color:var(--ac)}
+.th .x{position:absolute;top:4px;right:4px;width:24px;height:24px;padding:0;line-height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:14px;display:none}
+.th:hover .x,.th:focus-within .x{display:block}
+aside{background:var(--sf);border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+aside section{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid var(--line)}
+aside section:last-child{border:0;margin:0;padding:0}
+h2{font-size:16px;line-height:1.5;margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+select,input[type=number],input[type=text]{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+input[type=color]{width:48px;height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:2px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.row{display:flex;gap:12px;align-items:flex-end}
+.row>*{flex:1;min-width:0}
+button,.btn{font:600 14px/1.6 "Google Sans","Noto Sans Khmer","Khmer OS",system-ui,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid var(--line);background:var(--sf);color:var(--ink);cursor:pointer;text-align:center;display:inline-block}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.pri{background:var(--carrot);border-color:var(--carrot);color:#2b1308;width:100%;margin-top:16px;padding:12px 16px}
+.pri:hover{border-color:var(--carrot);filter:brightness(1.07)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;background:var(--bg);font-weight:400;padding:8px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sf);font-weight:600}
+.fr{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.fd{flex:none;width:56px;height:56px;border:1px solid var(--line);border-radius:4px;background:repeating-conic-gradient(var(--chk1) 0 25%,var(--chk2) 0 50%) 0 0/12px 12px}
+.fr span{font-size:14px;color:var(--mute);word-break:break-all}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+progress{width:100%;height:8px;margin-top:12px;accent-color:var(--ac)}
+.msg{font-size:14px;min-height:24px;margin-top:8px}
+.move{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.move button{min-width:44px}
+#cv{cursor:grab;touch-action:none}
+#cv.dr{cursor:grabbing}
+[hidden]{display:none!important}
+.th video{width:100%;height:100%;object-fit:cover;display:block}
+.vb{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;line-height:1.5;padding:0 6px;border-radius:3px}
+.pair>.btn,.pair>button,.even>.btn,.even>button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0}
+.even{align-items:stretch}
+.even>*{flex:1 1 0}
+.carrot{background:var(--carrot);border-color:var(--carrot);color:#2b1308}
+.carrot:hover{border-color:var(--carrot);filter:brightness(1.07)}
+.cw{position:relative;display:inline-block;line-height:0;max-width:100%}
+#hs{position:absolute;inset:0;pointer-events:none}
+.ol{position:absolute;border:1px dashed var(--carrot);pointer-events:none}
+.hd{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;background:var(--carrot);border:2px solid #fff;border-radius:4px;pointer-events:auto;touch-action:none;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}.stagecol{padding:16px}}
+.tb{display:flex;gap:8px;align-items:center;padding:10px 24px;border-bottom:1px solid var(--line,var(--rule));background:var(--sf,var(--sheet));font:600 14px/1.6 "Google Sans","Noto Sans Khmer","Khmer OS",system-ui,sans-serif}.tb a{color:inherit;text-decoration:none}.tb a:hover{text-decoration:underline}.tb i{font-style:normal;color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="tb" aria-label="Toolbox"><a href="index.html">Sopha’s Toolbox</a><i>/</i><span>Photo Framer</span></nav>
+<div class="app">
+
+<div class="stagecol">
+ <div><h1>ដាក់ស៊ុមរូបថត</h1><p class="sub">ដាក់ស៊ុម PNG តែមួយលើរូបថតរាប់រយសន្លឹក រួចទាញយកទាំងអស់ជាឯកសារ ZIP។</p></div>
+ <div class="stage"><div class="cw"><canvas id="cv" width="1080" height="1080" aria-label="ការមើលរូបថតជាមួយស៊ុមជាមុន"></canvas><div id="hs" hidden></div></div></div>
+ <p class="meta" style="margin:0">ប្រើព្រួញលើក្ដារចុចដើម្បីផ្លាស់ទីរូប ហើយទាញជ្រុងពណ៌ទឹកក្រូចដើម្បីពង្រីក ឬបង្រួម។</p>
+ <div class="nav">
+  <span class="meta" id="info">បន្ថែមរូបថតដើម្បីមើលជាមួយស៊ុម។</span>
+  <div class="pair"><button id="play" hidden>ចាក់វីដេអូ</button><button id="prev" disabled>មុន</button><button id="next" disabled>បន្ទាប់</button></div>
+ </div>
+ <div class="move" id="move">
+  <span class="meta">ផ្លាស់ទីរូបថត</span>
+  <div class="pair">
+   <button data-m="-1,0" aria-label="ទៅឆ្វេង">←</button>
+   <button data-m="0,-1" aria-label="ឡើងលើ">↑</button>
+   <button data-m="0,1" aria-label="ចុះក្រោម">↓</button>
+   <button data-m="1,0" aria-label="ទៅស្ដាំ">→</button>
+  </div>
+  <div class="pair"><button id="mreset">កំណត់ទីតាំងឡើងវិញ</button><button id="mall">ប្រើទីតាំងនេះលើរូបទាំងអស់</button></div>
+ </div>
+ <p class="note" style="margin:0">អ្នកក៏អាចទាញរូបភាពក្នុងផ្ទាំងមើលជាមុនដោយផ្ទាល់ ប្រើព្រួញលើក្ដារចុច (ចុច Shift ជាមួយព្រួញដើម្បីផ្លាស់ទីលឿន)។ ទាញជ្រុងទាំងបួនដើម្បីពង្រីក ឬបង្រួម។ ចុច PageUp ឬ PageDown ដើម្បីប្ដូររូប។ ការផ្លាស់ទីនឹងអនុវត្តពេលនាំចេញដែរ។</p>
+ <div class="lib">
+  <div class="libhead"><h2>រូបថត និងវីដេអូរបស់អ្នក</h2>
+   <div class="pair"><label class="btn carrot" for="photoIn" style="font-size:14px">ជ្រើសរើសរូបថត ឬវីដេអូ</label><button id="clear" disabled>លុបទាំងអស់</button></div>
+  </div>
+  <input id="photoIn" type="file" accept="image/*,video/*" multiple hidden>
+  <div class="drop" id="drop">ទម្លាក់រូបថត ឬវីដេអូនៅទីនេះ ឬជ្រើសរើសពីឧបករណ៍។ គ្មានកំណត់ចំនួន លើកលែងតែអង្គចងចាំរបស់ឧបករណ៍។</div>
+  <div class="grid" id="grid"></div>
+ </div>
+</div>
+
+<aside>
+ <section>
+  <h2>ទំហំរូបភាព</h2>
+  <select id="preset" aria-label="ទំហំដែលមានស្រាប់">
+   <option value="1080x1080">ការ៉េ · 1080 × 1080</option>
+   <option value="1080x1350">បញ្ឈរ · 1080 × 1350</option>
+   <option value="1080x1920">ឈរពេញអេក្រង់ · 1080 × 1920</option>
+   <option value="1920x1080">ផ្ដេក 16:9 · 1920 × 1080</option>
+   <option value="1620x1080">ផ្ដេក 3:2 · 1620 × 1080</option>
+   <option value="custom">កំណត់ដោយខ្លួនឯង</option>
+  </select>
+  <div class="row"><div><label for="w">ទទឹង (px)</label><input id="w" type="number" min="100" max="6000" value="1080"></div><div><label for="h">កម្ពស់ (px)</label><input id="h" type="number" min="100" max="6000" value="1080"></div></div>
+  <label>ពេលរូបថតមានទម្រង់ខុសពីទំហំ</label>
+  <div class="seg" id="fit"><button aria-pressed="true" data-v="cover">ពេញ និងកាត់គែម</button><button aria-pressed="false" data-v="contain">បង្ហាញរូបទាំងមូល</button></div>
+  <label for="bg">ពណ៌ផ្ទៃក្រោយរូបថត</label>
+  <input id="bg" type="color" value="#ffffff">
+ </section>
+
+ <section>
+  <h2>ស៊ុម</h2>
+  <div class="fr"><div class="fd" id="fthumbBox"></div><span id="fname">ស៊ុមពណ៌សដែលមានស្រាប់</span></div>
+  <div class="row even"><label class="btn carrot" for="frameIn">ផ្ទុកឡើងស៊ុម PNG</label><button id="frameReset" disabled>ប្រើស៊ុមដែលមានស្រាប់</button></div>
+  <input id="frameIn" type="file" accept="image/png" hidden>
+  <p class="note">ស៊ុមនឹងត្រូវលាតឱ្យស្មើទំហំរូបភាព ដូច្នេះគួរប្រើ PNG ដែលមានទម្រង់ដូចទំហំដែលបានជ្រើស។ ផ្នែកថ្លានៃស៊ុមនឹងបង្ហាញរូបថតនៅពីក្រោម។</p>
+ </section>
+
+ <section>
+  <h2>នាំចេញ</h2>
+  <label for="fmt">ប្រភេទរូបភាព</label>
+  <select id="fmt"><option value="png">PNG (ច្បាស់បំផុត ឯកសារធំ)</option><option value="jpg">JPG (ឯកសារតូច)</option><option value="webp">WebP (តូច ទំនើប)</option></select>
+  <div id="qbox" hidden><label for="q">គុណភាព៖ <b id="qv">92</b>%</label><input id="q" type="range" min="50" max="100" value="92"></div>
+  <div id="vbox" hidden><label for="vfmt">ប្រភេទវីដេអូ</label><select id="vfmt"></select><p class="note" id="vnote">ការនាំចេញវីដេអូចំណាយពេលស្មើនឹងរយៈពេលវីដេអូនីមួយៗ។ សូមទុកផ្ទាំងនេះបើកនៅខាងមុខរហូតដល់រួច។</p></div>
+  <label for="pre">ឈ្មោះដើមនៃឯកសារ</label>
+  <input id="pre" type="text" value="framed">
+  <label class="row" style="margin-top:12px;color:var(--ink);align-items:center"><input id="keep" type="checkbox" style="flex:none;width:auto"> <span>រក្សាឈ្មោះដើមរបស់រូបថតនីមួយៗ</span></label>
+  <button class="pri" id="exp" disabled>នាំចេញទាំងអស់ជា ZIP</button>
+  <progress id="prog" value="0" max="1" hidden></progress>
+  <div class="msg" id="msg" role="status"></div>
+ </section>
+</aside>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={photos:[],cur:0,frame:null,w:1080,h:1080,fit:'cover',tok:0,c:{p:null,b:null},frameUrl:null};
+const cv=$('#cv'),ctx=cv.getContext('2d');
+const bmp=f=>createImageBitmap(f,{imageOrientation:'from-image'});
+const msg=t=>{$('#msg').textContent=t||''};
+const EMPTY='បន្ថែមរូបថតដើម្បីមើលជាមួយស៊ុម។',DEF='ស៊ុមពណ៌សដែលមានស្រាប់';
+
+function drawFrame(x,w,h){
+  if(S.frame){x.drawImage(S.frame,0,0,w,h);return}
+  const t=Math.round(Math.min(w,h)*.05);
+  x.fillStyle='#fff';x.beginPath();x.rect(0,0,w,h);x.rect(t,t,w-2*t,h-2*t);x.fill('evenodd');
+  x.strokeStyle='#1a2030';x.lineWidth=Math.max(2,t/10);x.strokeRect(t,t,w-2*t,h-2*t);
+}
+function compose(x,w,h,b,p){
+  x.fillStyle=$('#bg').value;x.fillRect(0,0,w,h);
+  if(b){const r=prect(b,p,w,h);x.drawImage(b,r.x,r.y,r.w,r.h)}
+  drawFrame(x,w,h);
+}
+async function preview(){
+  const t=++S.tok,p=S.photos[S.cur];let b=null;
+  if(p){
+    if(S.c.p!==p){
+      let nb=null;try{nb=p.kind==='video'?await loadVid(p):await bmp(p.file)}catch(e){msg('មិនអាចអាន '+p.name+' បានទេ។ សូមសាកល្បងប្រើច្បាប់ចម្លង JPG, PNG ឬ MP4។')}
+      if(t!==S.tok){nb&&nb.close&&nb.close();return}
+      stopPlay();S.c.b&&S.c.b.close&&S.c.b.close();S.c={p,b:nb};
+    }
+    b=S.c.b;
+  }
+  cv.width=S.w;cv.height=S.h;compose(ctx,S.w,S.h,b,p);placeHandles();
+  const n=S.photos.length;
+  $('#info').textContent=n?`រូបថតទី ${S.cur+1} ក្នុងចំណោម ${n} · ${p.name} · ${S.w} × ${S.h}px`:EMPTY;
+  $('#prev').disabled=$('#next').disabled=n<2;$('#exp').disabled=!n;$('#clear').disabled=!n;$('#play').hidden=!(p&&p.kind==='video');
+}
+function thumbs(){
+  const g=$('#grid');g.textContent='';$('#vbox').hidden=!S.photos.some(q=>q.kind==='video');
+  S.photos.forEach((p,i)=>{
+    const b=document.createElement('div');b.className='th';b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','មើល '+p.name);
+    b.setAttribute('aria-current',i===S.cur);
+    let im;if(p.kind==='video'){im=document.createElement('video');im.src=p.url+'#t=0.1';im.muted=true;im.preload='metadata';im.playsInline=true;im.setAttribute('aria-hidden','true')}else{im=new Image();im.src=p.url;im.alt='';im.loading='lazy';im.decoding='async'}
+    const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','លុប '+p.name);
+    x.onclick=e=>{e.stopPropagation();rm(i)};
+    b.onclick=()=>go(i);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}};
+    b.append(im,x);if(p.kind==='video'){const v=document.createElement('span');v.className='vb';v.textContent='វីដេអូ';b.append(v)}g.append(b);
+  });
+}
+function go(i){const n=S.photos.length;if(!n)return;S.cur=(i+n)%n;
+  document.querySelectorAll('.th').forEach((e,k)=>e.setAttribute('aria-current',k===S.cur));
+  const a=document.querySelectorAll('.th')[S.cur];a&&a.scrollIntoView({block:'nearest'});preview()}
+function rm(i){URL.revokeObjectURL(S.photos[i].url);S.photos.splice(i,1);if(S.cur>=S.photos.length)S.cur=Math.max(0,S.photos.length-1);thumbs();preview()}
+function add(files){
+  const imgs=[...files].filter(f=>f.type.startsWith('image/')||f.type.startsWith('video/'));
+  if(!imgs.length){msg('ឯកសារទាំងនោះមិនមែនជារូបភាព ឬវីដេអូទេ។ សូមជ្រើស JPG, PNG, WebP ឬ MP4។');return}
+  imgs.forEach(f=>S.photos.push({file:f,name:f.name,url:URL.createObjectURL(f),dx:0,dy:0,z:1,kind:f.type.startsWith('video/')?'video':'image'}));
+  msg(`បានបន្ថែម ${imgs.length} ឯកសារ។`);thumbs();preview();
+}
+$('#photoIn').onchange=e=>{add(e.target.files);e.target.value=''};
+$('#clear').onclick=()=>{S.photos.forEach(p=>URL.revokeObjectURL(p.url));S.photos=[];S.cur=0;thumbs();preview();msg('')};
+const dz=$('#drop');
+['dragenter','dragover'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>add(e.dataTransfer.files));
+$('#prev').onclick=()=>go(S.cur-1);$('#next').onclick=()=>go(S.cur+1);
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key.startsWith('Arrow')){if(!cp())return;e.preventDefault();const m=e.shiftKey?5:1;nudge(m*(e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0),m*(e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0));return}
+  if(e.key==='PageUp')go(S.cur-1);if(e.key==='PageDown')go(S.cur+1)});
+
+function setSize(w,h){S.w=Math.min(6000,Math.max(100,w|0));S.h=Math.min(6000,Math.max(100,h|0));preview()}
+$('#preset').onchange=e=>{if(e.target.value==='custom')return;const[w,h]=e.target.value.split('x').map(Number);$('#w').value=w;$('#h').value=h;setSize(w,h)};
+['#w','#h'].forEach(s=>$(s).oninput=()=>{$('#preset').value='custom';const w=+$('#w').value,h=+$('#h').value;if(w>=100&&h>=100)setSize(w,h)});
+$('#fit').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fit=b.dataset.v;
+  document.querySelectorAll('#fit button').forEach(x=>x.setAttribute('aria-pressed',x===b));preview()};
+$('#bg').oninput=preview;
+
+const cp=()=>S.photos[S.cur];
+function redraw(){const p=cp();if(p&&S.c.p===p){compose(ctx,S.w,S.h,S.c.b,p);placeHandles()}}
+function nudge(mx,my){const p=cp();if(!p)return;p.dx=Math.max(-1,Math.min(1,p.dx+mx*.02));p.dy=Math.max(-1,Math.min(1,p.dy+my*.02));redraw()}
+document.querySelectorAll('#move [data-m]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.m.split(',').map(Number);nudge(a,c)});
+$('#mreset').onclick=()=>{const p=cp();if(!p)return;p.dx=p.dy=0;p.z=1;redraw()};
+$('#mall').onclick=()=>{const p=cp();if(!p)return;S.photos.forEach(q=>{q.dx=p.dx;q.dy=p.dy;q.z=p.z||1});msg('បានប្រើទីតាំងនេះលើរូបថតទាំងអស់។')};
+let dg=null;
+cv.onpointerdown=e=>{const p=cp();if(!p)return;dg={x:e.clientX,y:e.clientY,dx:p.dx,dy:p.dy};cv.setPointerCapture(e.pointerId);cv.classList.add('dr')};
+cv.onpointermove=e=>{if(!dg)return;const r=cv.getBoundingClientRect(),p=cp();p.dx=dg.dx+(e.clientX-dg.x)/r.width;p.dy=dg.dy+(e.clientY-dg.y)/r.height;redraw()};
+cv.onpointerup=cv.onpointercancel=()=>{dg=null;cv.classList.remove('dr')};
+
+function prect(b,p,w,h){const sw=b.videoWidth||b.width,sh=b.videoHeight||b.height,k=(S.fit==='cover'?Math.max:Math.min)(w/sw,h/sh)*((p&&p.z)||1),bw=sw*k,bh=sh*k;return{x:(w-bw)/2+(p?p.dx*w:0),y:(h-bh)/2+(p?p.dy*h:0),w:bw,h:bh}}
+const hs=$('#hs');
+['nwse','nesw','nesw','nwse'].forEach(c=>{const e=document.createElement('div');e.className='hd';e.style.cursor=c+'-resize';hs.append(e)});{const o=document.createElement('div');o.className='ol';hs.append(o)}
+function placeHandles(){
+  const p=cp();
+  if(!p||!S.c.b||S.c.p!==p){hs.hidden=true;return}
+  hs.hidden=false;const r=prect(S.c.b,p,S.w,S.h),cl=(v,m)=>Math.max(0,Math.min(m,v));
+  {const o=hs.children[4],x0=cl(r.x,S.w),y0=cl(r.y,S.h),x1=cl(r.x+r.w,S.w),y1=cl(r.y+r.h,S.h);o.style.cssText=`left:${x0/S.w*100}%;top:${y0/S.h*100}%;width:${(x1-x0)/S.w*100}%;height:${(y1-y0)/S.h*100}%`}
+  [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]].forEach(([x,y],i)=>{const e=hs.children[i];e.style.left=cl(x,S.w)/S.w*100+'%';e.style.top=cl(y,S.h)/S.h*100+'%'});
+}
+function cdist(e){const p=cp(),r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*S.w,y=(e.clientY-r.top)/r.height*S.h;return Math.hypot(x-(S.w/2+p.dx*S.w),y-(S.h/2+p.dy*S.h))}
+let rz=null;
+hs.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('hd')||!cp())return;e.preventDefault();const d=cdist(e);if(!d)return;rz={z:cp().z||1,d};e.target.setPointerCapture(e.pointerId)});
+hs.addEventListener('pointermove',e=>{if(!rz)return;const p=cp();p.z=Math.max(.2,Math.min(8,rz.z*cdist(e)/rz.d));redraw()});
+hs.addEventListener('pointerup',()=>{rz=null});
+hs.addEventListener('pointercancel',()=>{rz=null});
+
+function loadVid(p){return new Promise((a,b)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.onloadeddata=()=>{v.currentTime=0;a(v)};v.onerror=()=>b(new Error('v'));v.src=p.url})}
+let playing=false;
+function stopPlay(){playing=false;const v=S.c.b;v&&v.pause&&v.pause();$('#play').textContent='ចាក់វីដេអូ'}
+function tick(){if(!playing)return;redraw();requestAnimationFrame(tick)}
+$('#play').onclick=()=>{const v=S.c.b;if(!v||!v.play)return;if(playing){stopPlay();return}playing=true;$('#play').textContent='ផ្អាក';v.onended=()=>{stopPlay();v.currentTime=0;setTimeout(redraw,50)};v.play().then(tick).catch(stopPlay)};
+
+const VT=[['mp4','video/mp4;codecs=avc1,mp4a.40.2','MP4'],['mp4','video/mp4','MP4'],['webm','video/webm;codecs=vp9,opus','WebM'],['webm','video/webm','WebM']];
+{const seen=new Set(),vs=$('#vfmt');if(window.MediaRecorder)VT.forEach(([ext,mt,lb])=>{if(!seen.has(ext)&&MediaRecorder.isTypeSupported(mt)){seen.add(ext);const o=new Option(lb,mt);o.dataset.ext=ext;vs.add(o)}});if(!vs.options.length)$('#vnote').textContent='កម្មវិធីរុករកនេះមិនគាំទ្រការនាំចេញវីដេអូទេ។ សូមប្រើ Chrome, Edge ឬ Safari ថ្មី។'}
+function recVideo(p,mime,onProg){
+  return new Promise(async(res,rej)=>{
+    const v=document.createElement('video');v.playsInline=true;v.preload='auto';
+    try{await new Promise((a,b)=>{v.onloadeddata=a;v.onerror=()=>b(0);v.src=p.url})}catch(e){return rej(e)}
+    const oc=document.createElement('canvas');oc.width=S.w;oc.height=S.h;const ox=oc.getContext('2d');
+    const stream=oc.captureStream(30);let ac=null;
+    try{ac=new AudioContext();const src=ac.createMediaElementSource(v),d=ac.createMediaStreamDestination();src.connect(d);d.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}
+    const chunks=[];let rec;
+    try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6})}catch(e){return rej(e)}
+    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    rec.onstop=()=>{ac&&ac.close();res(new Blob(chunks,{type:mime.split(';')[0]}))};
+    let on=true;
+    const draw=()=>{if(!on)return;compose(ox,S.w,S.h,v,p);onProg(v.currentTime/(v.duration||1));v.requestVideoFrameCallback?v.requestVideoFrameCallback(draw):requestAnimationFrame(draw)};
+    v.onended=()=>{on=false;compose(ox,S.w,S.h,v,p);setTimeout(()=>rec.stop(),200)};
+    v.onerror=()=>{on=false;rec.state!=='inactive'&&rec.stop();rej(0)};
+    compose(ox,S.w,S.h,v,p);rec.start(500);
+    try{await v.play()}catch(e){on=false;rec.stop();return rej(e)}
+    draw();
+  });
+}
+
+function setFrame(img,name,url){
+  S.frame=img;if(S.frameUrl)URL.revokeObjectURL(S.frameUrl);S.frameUrl=url||null;
+  const box=$('#fthumbBox');box.textContent='';
+  if(url){const i=new Image();i.src=url;i.alt='';i.style.cssText='width:100%;height:100%;object-fit:contain';box.append(i)}
+  $('#fname').textContent=name;$('#frameReset').disabled=!img;preview();
+}
+$('#frameIn').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.type!=='image/png'){msg('ស៊ុមត្រូវតែជាឯកសារ PNG។');return}
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{setFrame(im,f.name,url);msg('បានប្ដូរស៊ុមហើយ។')};
+  im.onerror=()=>{URL.revokeObjectURL(url);msg('មិនអាចអានឯកសារ PNG នោះបានទេ។ សូមនាំចេញម្ដងទៀត។')};
+  im.src=url;
+};
+$('#frameReset').onclick=()=>{setFrame(null,DEF,null);msg('')};
+
+const MIME={png:'image/png',jpg:'image/jpeg',webp:'image/webp'};
+const sync=()=>{$('#qbox').hidden=$('#fmt').value==='png';$('#qv').textContent=$('#q').value};
+$('#fmt').onchange=sync;$('#q').oninput=sync;sync();
+
+async function save(blob,name){
+  let d=null;try{d=await claude.use('downloads')}catch(e){}
+  if(d){try{await d.save({filename:name,data:blob});return 'saved'}catch(e){return e&&e.code==='declined'?'declined':'failed'}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);return 'saved';
+}
+$('#exp').onclick=async()=>{
+  const btn=$('#exp'),pg=$('#prog'),fmt=$('#fmt').value,q=$('#q').value/100,n=S.photos.length;
+  btn.disabled=true;pg.hidden=false;pg.max=n;pg.value=0;
+  const zip=new JSZip(),oc=document.createElement('canvas');oc.width=S.w;oc.height=S.h;const ox=oc.getContext('2d');
+  const pre=($('#pre').value.trim()||'framed').replace(/[\\/:*?"<>|]/g,'-'),used=new Set();let bad=0,ok=0;
+  for(let i=0;i<n;i++){
+    const p=S.photos[i];msg(`កំពុងដាក់ស៊ុមរូបថតទី ${i+1} ក្នុងចំណោម ${n}…`);
+    try{
+      const vid=p.kind==='video';let blob,ext=fmt;
+      if(vid){const o=$('#vfmt').selectedOptions[0];if(!o)throw 0;ext=o.dataset.ext;blob=await recVideo(p,o.value,f=>{pg.value=i+f;msg(`កំពុងដាក់ស៊ុមវីដេអូទី ${i+1} ក្នុងចំណោម ${n} (${Math.round(f*100)}%)`)})}
+      else{const b=await bmp(p.file);compose(ox,S.w,S.h,b,p);b.close();blob=await new Promise(r=>oc.toBlob(r,MIME[fmt],q))}
+      if(!blob)throw 0;
+      let base=$('#keep').checked?p.name.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'-'):pre+'-'+String(i+1).padStart(String(n).length<3?3:String(n).length,'0');
+      let nm=base,k=2;while(used.has(nm))nm=base+'-'+k++;used.add(nm);
+      zip.file(nm+'.'+ext,blob);ok++;
+    }catch(e){bad++}
+    pg.value=i+1;await new Promise(r=>setTimeout(r));
+  }
+  if(!ok){msg('មិនអាចអានរូបថតណាមួយបានទេ ដូច្នេះមិនមានអ្វីត្រូវនាំចេញទេ។');btn.disabled=false;pg.hidden=true;return}
+  msg('កំពុងបង្កើត ZIP…');
+  const zb=await zip.generateAsync({type:'blob',compression:'STORE'});
+  const r=await save(zb,pre+'-photos.zip');
+  msg(r==='saved'?`បាននាំចេញរូបថត ${ok} សន្លឹក${bad?` ។ មាន ${bad} សន្លឹកមិនអាចអានបាន ហើយត្រូវបានរំលង`:''}។`:r==='declined'?'បានបោះបង់ការទាញយក។ ចុចនាំចេញម្ដងទៀតពេលអ្នករួចរាល់។':'មិនអាចរក្សាទុក ZIP នៅទីនេះបានទេ។ សូមបើកទំព័រនេះក្នុងកម្មវិធីរុករក ហើយសាកល្បងម្ដងទៀត។');
+  btn.disabled=false;pg.hidden=true;
+};
+preview();
+</script>
+</body>
+</html>

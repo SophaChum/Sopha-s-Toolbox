@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sopha’s Toolbox</title>
+<link rel="icon" type="image/png" href="toolbox-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f6;--sf:#fff;--ink:#1a2030;--mute:#59616f;--line:#d9dce2;--carrot:#d97757;--on:#2b1308}
+@media(prefers-color-scheme:dark){:root{--bg:#13161b;--sf:#1a1e25;--ink:#e8ebf0;--mute:#97a0ac;--line:#2b313a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Google Sans","Noto Sans Khmer","Khmer OS",system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:48px 24px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.title{display:flex;align-items:center;gap:12px}
+.title-logo{display:block;width:64px;height:64px;flex:none;border:1px solid #fff;border-radius:14px;background:#fff;object-fit:cover;padding:0}
+.lead{margin:0;color:var(--mute);max-width:52ch}
+.bar{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:40px 0 12px}
+.bar span{color:var(--mute);font-size:14px}
+.search{position:relative;width:min(320px,100%)}
+.search svg{position:absolute;left:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+input{width:100%;padding:10px 14px 10px 40px;border:1px solid var(--line);border-radius:6px;background:var(--sf);color:var(--ink);font:inherit;font-size:15px}
+:focus-visible{outline:2px solid var(--carrot);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line)}
+a.row{display:grid;grid-template-columns:52px 1fr auto;gap:4px 18px;align-items:center;padding:20px 8px;color:inherit;text-decoration:none}
+a.row:hover{background:var(--sf)}
+a.row:hover .go{background:var(--carrot);border-color:var(--carrot);color:var(--on)}
+.tool-icon{grid-column:1;grid-row:1/4;display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--carrot);transition:.18s ease}
+a.row:hover .tool-icon{border-color:var(--carrot);transform:translateY(-2px)}
+.tool-icon svg{width:27px;height:27px}
+.name{grid-column:2;font-size:20px;font-weight:700;line-height:1.5}
+.name small{font-size:14px;font-weight:400;color:var(--mute);margin-left:8px}
+.desc{color:var(--mute);grid-column:2}
+.tags{grid-column:2;font-size:13px;color:var(--mute)}
+.go{grid-column:3;grid-row:1/4;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;font-weight:600;font-size:14px}
+.go svg{width:16px;height:16px}
+.empty{padding:24px 8px;color:var(--mute)}
+footer{margin-top:40px;color:var(--mute);font-size:14px}
+@media(max-width:560px){a.row{grid-template-columns:44px 1fr}.tool-icon{width:44px;height:44px}.name,.desc,.tags{grid-column:2}.go{grid-column:2;grid-row:auto;justify-self:start;margin-top:8px}.bar{flex-direction:column;align-items:stretch}.search{width:100%}.title-logo{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="title">
+  <img class="title-logo" src="toolbox-logo.png" alt="">
+  <h1>Sopha’s Toolbox</h1>
+ </div>
+ <p class="lead">A small collection of tools for photos, video and documents. Everything runs in your browser.</p>
+
+ <div class="bar">
+  <span id="count"></span>
+  <div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="q" type="search" placeholder="Search tools" aria-label="Search tools"></div>
+ </div>
+ <ul id="list"></ul>
+ <p class="empty" id="none" hidden>No tool matches that search.</p>
+
+ <footer>To add a tool, save its page next to this file and add one entry to the TOOLS list in this page’s script.</footer>
+</div>
+
+<script>
+// Add new tools here: one object per tool. "file" is the page next to index.html.
+const TOOLS=[
+ {file:'photo-framer.html',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/><path d="m6 18 3-3"/></svg>',name:'Photo Framer',km:'ដាក់ស៊ុមរូបថត',desc:'ដាក់ស៊ុម PNG លើរូបថត និងវីដេអូរាប់រយ រួចទាញយកទាំងអស់ជា ZIP។ អាចផ្លាស់ទី និងពង្រីករូបបាន។',tags:'Photos · Video · ZIP · Frames'},
+ {file:'khmer-ocr.html',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>',name:'Khmer OCR',km:'អានអក្សរខ្មែរពីឯកសារ',desc:'បំប្លែង PDF ឬរូបភាពទៅជាអត្ថបទ និងឯកសារ Word ដោយរក្សាប្លង់ដើម។',tags:'OCR · PDF · Word · Text'},
+ {file:'holiday-notice.html',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v3m10-3v3M4 9h16"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="m8 14 2.5 2.5L16 11"/></svg>',name:'Khmer Holiday Notice',km:'សេចក្តីជូនដំណឹងថ្ងៃឈប់សម្រាក',desc:'កែព័ត៌មានថ្ងៃឈប់សម្រាក និងលេខសេចក្តីជូនដំណឹង រួចបោះពុម្ព ឬរក្សាទុកជា PDF។',tags:'Khmer · Holiday · Notice · PDF'}
+];
+const $=s=>document.querySelector(s),list=$('#list');
+function draw(){
+  const q=$('#q').value.trim().toLowerCase(),hit=TOOLS.filter(t=>(t.name+t.km+t.desc+t.tags).toLowerCase().includes(q));
+  list.textContent='';
+  hit.forEach(t=>{
+    const li=document.createElement('li'),a=document.createElement('a');a.className='row';a.href=t.file;
+    const i=document.createElement('span');i.className='tool-icon';i.setAttribute('aria-hidden','true');i.innerHTML=t.icon;
+    const n=document.createElement('div');n.className='name';n.textContent=t.name;
+    const k=document.createElement('small');k.textContent=t.km;n.append(k);
+    const d=document.createElement('div');d.className='desc';d.textContent=t.desc;
+    const g=document.createElement('div');g.className='tags';g.textContent=t.tags;
+    const o=document.createElement('span');o.className='go';o.innerHTML='Open <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m14 7 5 5-5 5"/></svg>';
+    a.append(i,n,d,g,o);li.append(a);list.append(li);
+  });
+  $('#none').hidden=hit.length>0;
+  $('#count').textContent=hit.length+(hit.length===1?' tool':' tools');
+}
+$('#q').oninput=draw;draw();
+</script>
+</body>
+</html>

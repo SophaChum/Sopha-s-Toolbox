@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>សេចក្តីជូនដំណឹងថ្ងៃឈប់សម្រាក</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=Noto+Serif+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Tacteing";src:url("TACTENG.TTF") format("truetype");font-display:swap}
+:root{--accent:#d97757;--bg:#f3f4f6;--sheet:#fff;--ink:#1a2030;--mute:#59616f;--line:#d9dce2;--navy:rgb(8,45,255);--moul-font:"Khmer OS Muol Light","Khmer OS Muol","Noto Serif Khmer","Khmer OS",serif}
+@media(prefers-color-scheme:dark){:root{--bg:#13161b;--sheet:#1a1e25;--ink:#e8ebf0;--mute:#97a0ac;--line:#2b313a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Google Sans","Khmer OS Siemreap","Noto Serif Khmer","Khmer OS",serif}
+.tb{display:flex;gap:8px;align-items:center;padding:10px 24px;border-bottom:1px solid var(--line);background:var(--sheet);font:600 14px/1.6 "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",system-ui,sans-serif}
+.tb a{color:inherit;text-decoration:none}.tb a:hover{text-decoration:underline}.tb i{font-style:normal;color:var(--mute)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;max-width:1440px;margin:0 auto;padding:24px}
+.workspace{min-width:0}
+.intro{margin:0 0 16px}.intro h1{font:700 24px/1.5 "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",sans-serif;margin:0}.intro p{margin:4px 0 0;color:var(--mute);font:14px/1.6 "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",sans-serif}
+.paper-wrap{overflow:auto;padding:16px;background:#e6e8ec;border:1px solid var(--line);border-radius:8px}
+.notice-page{position:relative;display:flex;flex-direction:column;width:210mm;min-height:297mm;margin:0 auto;padding:12mm 13mm 10mm;background:#fff;color:#161616;box-shadow:0 4px 20px #0002;font:12pt/1.65 "Khmer OS Siemreap","Noto Serif Khmer","Khmer OS",serif}
+.masthead{min-height:46mm;text-align:center;position:relative;padding:0 22mm 0}
+.motto{padding-top:1mm;color:var(--navy);font:400 12pt/1.55 var(--moul-font)}
+.ornament{display:block;width:60mm;height:auto;margin:2mm auto 0;object-fit:contain;transform:translateY(-10px);filter:url(#ornament-recolor)}
+.school-logo{position:absolute;left:0;top:9mm;width:31mm;height:30mm;object-fit:contain}
+.notice-no{position:absolute;left:0;bottom:0;text-align:left;font-size:12pt}
+.notice-no strong{color:#243bda;font-weight:700}
+.notice-number-secondary{font-size:.75em;position:relative;top:2px}
+.notice-title,.subject{font-family:var(--moul-font);font-size:12pt;font-weight:400;line-height:1.55;text-align:center}
+.notice-title{margin:0 0 2mm}
+.subject{margin:0 0 4mm}
+.khmer-copy{font-size:12pt;line-height:1.65;text-align:justify}
+.khmer-copy p{margin:0 0 1.5mm;text-indent:10mm}
+.school-name{color:var(--navy);font-weight:700}
+[data-field="eventEn"]{font-weight:700}
+.school-name .latin-text,.english-copy .school-name{white-space:nowrap}
+.muol-text{font-family:var(--moul-font)}
+.english-heading{text-align:center;font:700 12pt/1.4 "Times New Roman",serif;margin:3mm 0}
+.english-copy{font:12pt/1.45 "Times New Roman",serif;text-align:justify}
+.latin-text{font-family:"Times New Roman",serif}
+.english-copy p{margin:0 0 2mm}
+.signature{width:58%;margin:.5mm 0 .5mm auto;text-align:center;font-size:12pt;line-height:1.65}
+.signature .issue-date{margin:0 0 1mm}
+.issue-date-lunar{display:block}
+.issue-date-gregorian{display:flex;justify-content:center;align-items:baseline;gap:3mm;white-space:nowrap}
+.signature-school{color:var(--navy);font-family:var(--moul-font);font-weight:400}
+.signature .principal{color:#161616;font-family:var(--moul-font);font-weight:400;margin:0}
+.sign-space{height:8mm}
+.footer{margin-top:auto;border-top:1px solid var(--navy);padding-top:3mm;color:var(--navy);font-size:12pt;line-height:1.55}
+.footer [hidden]{display:none}
+.footer p{margin:0 0 .5mm}
+.notice-page.exporting{width:210mm;height:297mm;min-height:0;margin:0;transform:none;box-shadow:none}
+.notice-page.exporting .stamp-controls{display:none!important}
+.notice-page.exporting .stamp-overlay{border-color:transparent!important;outline:none!important}
+.stamp-overlay{position:absolute;z-index:5;display:block;border:1px dashed transparent;cursor:move;touch-action:none;user-select:none}
+.stamp-overlay:hover,.stamp-overlay:focus-visible{border-color:var(--accent);outline:none}
+.stamp-image{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.stamp-controls{position:absolute;z-index:1;display:grid;place-items:center;width:18px;height:18px;padding:0;border:1px solid #fff;border-radius:50%;background:var(--accent);color:#fff;font:700 14px/1 "Google Sans",sans-serif;box-shadow:0 1px 4px #0005}
+.stamp-remove{top:-9px;right:-9px;cursor:pointer}
+.stamp-resize{right:-9px;bottom:-9px;cursor:nwse-resize}
+.controls{align-self:start;padding:20px;background:var(--sheet);border:1px solid var(--line);border-radius:8px}
+.controls h2{margin:0 0 4px;font:700 18px/1.5 "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",sans-serif}
+.hint{margin:0 0 14px;color:var(--mute);font:13px/1.5 "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",sans-serif}
+label{display:block;margin:12px 0 4px;color:var(--mute);font:500 13px/1.45 "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",sans-serif}
+input,textarea,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:15px/1.5 "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",sans-serif}
+textarea{resize:vertical;min-height:62px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select:disabled{opacity:.6}
+.calendar-note,.calendar-status{font:12px/1.5 "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",sans-serif;color:var(--mute)}
+.calendar-note{margin:8px 0 12px}.calendar-note a{color:inherit}
+.calendar-status{min-height:20px;margin:6px 0 12px}
+.actions{display:grid;gap:8px;margin-top:18px}
+button{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--sheet);color:var(--ink);font:600 14px "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",sans-serif;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#2b1308}
+.tip{font:12px/1.5 "Google Sans","Khmer OS Siemreap","Noto Sans Khmer","Khmer OS",sans-serif;color:var(--mute);margin:12px 0 0}
+@media(max-width:1050px){.app{grid-template-columns:1fr}.controls{grid-row:1}.paper-wrap{padding:10px}.notice-page{margin:0}}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{width:210mm;height:297mm;background:#fff}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tb,.intro,.controls{display:none!important}
+ .app{display:block;margin:0;padding:0;max-width:none}
+ .paper-wrap{overflow:visible;padding:0;border:0;border-radius:0;background:#fff}
+ .notice-page{width:210mm;height:297mm;min-height:0;margin:0;padding:12mm 13mm 10mm;box-shadow:none;page-break-after:avoid}
+ .stamp-controls{display:none!important}
+ .stamp-overlay{border-color:transparent!important;outline:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="tb" aria-label="Toolbox"><a href="index.html">Sopha’s Toolbox</a><i>/</i><span>Khmer Holiday Notice</span></nav>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><filter id="ornament-recolor" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.968627 0 0 0 0.031373 0 1.468531 0 0 -0.468531 0 0 0 0 1 0 0 0 1 0"/></filter></svg>
+<main class="app">
+ <section class="workspace">
+  <header class="intro">
+   <h1>សេចក្តីជូនដំណឹងថ្ងៃឈប់សម្រាក</h1>
+   <p>កែព័ត៌មាននៅផ្នែកខាងក្រោម រួចបោះពុម្ព ឬជ្រើស “Save as PDF” ដើម្បីនាំចេញសេចក្តីជូនដំណឹង។</p>
+  </header>
+  <div class="paper-wrap" id="preview" aria-live="polite"></div>
+ </section>
+ <aside class="controls" aria-label="Notice details">
+  <h2>ព័ត៌មានសេចក្តីជូនដំណឹង</h2>
+  <p class="hint">កែវាលណាមួយដើម្បីធ្វើបច្ចុប្បន្នភាពទំព័រមើលជាមុន។ លេខសេចក្តីជូនដំណឹងអាចកែបាន។</p>
+  <label for="holidayYear">ឆ្នាំនៃប្រតិទិនថ្ងៃបុណ្យ</label><select id="holidayYear"></select>
+  <label for="holidaySelect">ជ្រើសរើសថ្ងៃបុណ្យជាតិខ្មែរ</label>
+  <select id="holidaySelect" disabled><option value="">កំពុងផ្ទុកប្រតិទិន...</option></select>
+  <p class="calendar-status" id="holidayStatus" role="status" aria-live="polite"></p>
+  <p class="calendar-note">កាលបរិច្ឆេទពី <a href="https://date.nager.at/" target="_blank" rel="noopener noreferrer">Nager.Date</a> និងកាលបរិច្ឆេទចន្ទគតិខ្មែរពី <a href="https://www.npmjs.com/package/khmer-chhankitek-calendar" target="_blank" rel="noopener noreferrer">Khmer Chhankitek Calendar</a>។ សូមផ្ទៀងផ្ទាត់ជាមួយប្រកាសផ្លូវការមុនបោះពុម្ព។</p>
+  <label for="number">លេខសេចក្តីជូនដំណឹង</label><input id="number" data-key="number" value="១១/២៦">
+  <label for="eventKh">ឈ្មោះថ្ងៃបុណ្យ (ខ្មែរ)</label><textarea id="eventKh" data-key="eventKh"></textarea>
+  <label for="eventEn">ឈ្មោះថ្ងៃបុណ្យ (English)</label><input id="eventEn" data-key="eventEn">
+  <label for="daysKh">ចំនួនថ្ងៃឈប់ (ខ្មែរ)</label><input id="daysKh" data-key="daysKh">
+  <label for="daysEn">ចំនួនថ្ងៃឈប់ (English)</label><input id="daysEn" data-key="daysEn">
+  <label for="leaveKh">ថ្ងៃឈប់សម្រាក (ខ្មែរ)</label><textarea id="leaveKh" data-key="leaveKh"></textarea>
+  <label for="leaveEn">ថ្ងៃឈប់សម្រាក (English)</label><input id="leaveEn" data-key="leaveEn">
+  <label for="resumeKh">ថ្ងៃចូលរៀនវិញ (ខ្មែរ)</label><textarea id="resumeKh" data-key="resumeKh"></textarea>
+  <label for="resumeEn">ថ្ងៃចូលរៀនវិញ (English)</label><input id="resumeEn" data-key="resumeEn">
+  <label for="issueDate">កាលបរិច្ឆេទចេញសេចក្តីជូនដំណឹង</label><textarea id="issueDate" data-key="issueDate"></textarea>
+  <label for="footerVariant">ជ្រើសរើសបាតកថា</label>
+  <select id="footerVariant" data-key="footerVariant">
+   <option value="current">បាតកថាបច្ចុប្បន្ន (កំពង់ស្ពឺ)</option>
+   <option value="takeo">បាតកថាថ្មី (តាកែវ)</option>
+  </select>
+  <label for="stampUpload">បន្ថែមរូបភាពត្រា ឬហត្ថលេខា</label>
+  <input id="stampUpload" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+  <p class="calendar-note">អូសរូបភាពនៅលើទំព័រដើម្បីផ្លាស់ទី។ អូសចំណុចជ្រុងដើម្បីប្តូរទំហំ។ រូបភាពនឹងបាត់បង់ក្រោយពេលផ្ទុកទំព័រឡើងវិញ។</p>
+  <p class="calendar-status" id="stampStatus" role="status" aria-live="polite"></p>
+  <div class="actions">
+   <button class="primary" id="print" type="button">បោះពុម្ព / រក្សាទុកជា PDF</button>
+   <button id="exportImage" type="button">ទាញយកសេចក្តីជូនដំណឹងជា PNG</button>
+   <button id="reset" type="button">ស្ដារព័ត៌មានគំរូ</button>
+  </div>
+  <p class="calendar-status" id="exportStatus" role="status" aria-live="polite"></p>
+  <p class="tip">ក្នុងប្រអប់បោះពុម្ពរបស់កម្មវិធីរុករក សូមជ្រើស “Save as PDF” ដើម្បីរក្សាទុកមួយច្បាប់សម្រាប់ថ្ងៃបុណ្យនីមួយៗ។</p>
+ </aside>
+</main>
+
+<template id="noticeTemplate">
+ <article class="notice-page">
+  <header class="masthead">
+   <img class="school-logo" src="school-logo-crop.png" alt="និមិត្តសញ្ញាសាលាឧត្តមវិជ្ជា">
+   <div class="motto">ព្រះរាជាណាចក្រកម្ពុជា<br>ជាតិ&nbsp;&nbsp; សាសនា&nbsp;&nbsp; ព្រះមហាក្សត្រ</div>
+   <img class="ornament" src="image.png" alt="" aria-hidden="true">
+   <div class="notice-no">លេខ៖ <strong data-field="number"></strong> សឧវជ.សជណ</div>
+  </header>
+  <h1 class="notice-title">សេចក្តីជូនដំណឹង</h1>
+  <p class="subject">ស្តីពី<br>ការឈប់សម្រាកក្នុងឱកាស <span data-field="eventKh"></span> (<span class="latin-text" data-field="eventEn"></span>)</p>
+  <section class="khmer-copy">
+   <p><strong class="school-name"><span class="muol-text">សាលាឧត្តមវិជ្ជា</span> (<span class="latin-text">UKDOMVICHEA SCHOOL</span>)</strong> មានកិត្តិយសសូមជូនដំណឹងដល់បុគ្គលិក សាធារណជន មាតាបិតា អាណាព្យាបាលសិស្ស និងសិស្សានុសិស្សទាំងអស់ឱ្យបានជ្រាបថា៖</p>
+   <p>ក្នុងឱកាស <span class="muol-text" data-field="eventKh"></span> ខាងមុខនេះ <strong class="school-name"><span class="muol-text">សាលាឧត្តមវិជ្ជា</span> (<span class="latin-text">UKDOMVICHEA SCHOOL</span>)</strong> អនុញ្ញាតឱ្យឈប់សម្រាកចំនួន <strong data-field="daysKh"></strong> គឺ <span data-field="leaveKh"></span>។</p>
+   <p><strong>បញ្ជាក់:</strong> ចូលសិក្សាឡើងវិញ នា<span data-field="resumeKh"></span>។</p>
+   <p>អាស្រ័យដូចបានជម្រាបជូនខាងលើ សូមបុគ្គលិក សាធារណជន មាតាបិតា អាណាព្យាបាលសិស្ស និងសិស្សានុសិស្សជ្រាបជាព័ត៌មាន។</p>
+  </section>
+  <h2 class="english-heading">ANNOUNCEMENTS</h2>
+  <section class="english-copy">
+   <p><strong class="school-name">UKDOMVICHEA SCHOOL</strong> would like to inform all staff, teachers, and students that the school will have <strong data-field="daysEn"></strong> off on <strong data-field="leaveEn"></strong> due to “<strong data-field="eventEn"></strong>”.</p>
+   <p><strong><u>NOTE:</u></strong> The school will resume normal operation on <strong data-field="resumeEn"></strong>.</p>
+   <p>Accordingly, all parents and guardians and students are requested to take note of this information.</p>
+  </section>
+  <section class="signature">
+   <p class="issue-date" data-field="issueDate"></p>
+   <p class="principal">នាយកសាលា</p>
+   <div class="sign-space" aria-hidden="true"></div>
+  </section>
+  <footer class="footer">
+    <div data-footer="current">
+     <p>🏢 អាសយដ្ឋាន៖ ភូមិដូង ឃុំស្តុក ស្រុកគងពិសី ខេត្តកំពង់ស្ពឺ</p>
+     <p>☎️ លេខទំនាក់ទំនង៖ <span class="latin-text">016 38 77 65 / 099 90 78 68 / 070 345 357 / 093 334 983</span></p>
+     <p>📲 <span class="latin-text">Facebook Page</span>៖ <span class="muol-text">សាលាឧត្តមវិជ្ជា</span>-សាខាភូមិដូង ឃុំស្តុក ស្រុកគងពិសី ខេត្តកំពង់ស្ពឺ</p>
+    </div>
+    <div data-footer="takeo" hidden>
+     <p>🏢អាសយដ្ឋានៈ ភូមិខ្នាចខាងត្បូង ឃុំបឹងត្រាញ់ខាងជើង ស្រុកសំរោង ខេត្តតាកែវ</p>
+     <p>☎️លេខទំនាក់ទំនងៈ <span class="latin-text">(+855) 16 38 77 65/12 21 45 27/88 24 1 17 99</span></p>
+     <p>📲<span class="latin-text">Facebook Page</span>: <span class="muol-text">សាលាឧត្តមវិជ្ជា</span></p>
+    </div>
+  </footer>
+ </article>
+</template>
+
+<script>
+const DEFAULTS={
+ number:'១១/២៦',
+ eventKh:'ព្រះរាជពិធីគ្រងព្រះបរមរាជសម្បត្តិរបស់ ព្រះករុណាព្រះបាទសម្តេចព្រះបរមនាថ នរោត្តម សីហមុនី ព្រះមហាក្សត្រនៃព្រះរាជាណាចក្រកម្ពុជា',
+ eventEn:"King's Coronation Day",
+ daysKh:'១(មួយ)ថ្ងៃ',
+ daysEn:'one day',
+ leaveKh:'ថ្ងៃព្រហស្បតិ៍ ៣រោច ខែអស្សុជ ឆ្នាំមមី អដ្ឋស័ក ព.ស. ២៥៧០ ត្រូវនឹងថ្ងៃទី២៩ ខែតុលា ឆ្នាំ២០២៦',
+ leaveEn:'October 29, 2026',
+ resumeKh:'ថ្ងៃសុក្រ ៤រោច ខែអស្សុជ ឆ្នាំមមី អដ្ឋស័ក ព.ស. ២៥៧០ ត្រូវនឹងថ្ងៃទី៣០ ខែតុលា ឆ្នាំ២០២៦',
+ resumeEn:'October 30, 2026',
+ footerVariant:'current',
+ issueDate:'ថ្ងៃពុធ ២រោច ខែអស្សុជ ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០\nត្រូវនឹងថ្ងៃទី២៨ ខែតុលា ឆ្នាំ២០២៦'
+};
+const $=selector=>document.querySelector(selector);
+const formFields=[...document.querySelectorAll('[data-key]')];
+const holidayYear=$('#holidayYear');
+const holidaySelect=$('#holidaySelect');
+const holidayStatus=$('#holidayStatus');
+const stampUpload=$('#stampUpload');
+const stampStatus=$('#stampStatus');
+const exportStatus=$('#exportStatus');
+const exportImageButton=$('#exportImage');
+const stampImages=[];
+let holidayGroups=[];
+
+function populateHolidayYears(){
+ const firstYear=Math.min(new Date().getFullYear(),2026);
+ const lastYear=new Date().getFullYear()+5;
+ for(let year=firstYear;year<=lastYear;year++){
+  const option=document.createElement('option');
+  option.value=String(year);
+  option.textContent=String(year);
+  holidayYear.append(option);
+ }
+ holidayYear.value=String(new Date().getFullYear());
+}
+
+function groupHolidays(holidays){
+ const ordered=holidays.filter(item=>item&&item.date&&item.name&&item.localName).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const groups=[];
+ ordered.forEach(item=>{
+  const key=`${item.name}|${item.localName}`;
+  const group=groups[groups.length-1];
+  const adjacent=group&&Date.parse(`${item.date}T00:00:00Z`)-Date.parse(`${group.endDate}T00:00:00Z`)===86400000;
+  if(group&&group.key===key&&adjacent){
+   group.endDate=item.date;
+  }else{
+   groups.push({key,name:item.name,localName:item.localName,startDate:item.date,endDate:item.date});
+  }
+ });
+ return groups;
+}
+
+function holidayLabel(group){
+ const dates=group.startDate===group.endDate?group.startDate:`${group.startDate} – ${group.endDate}`;
+ return `${dates} · ${group.name} (${group.localName})`;
+}
+
+async function loadHolidayCalendar(year){
+ holidaySelect.disabled=true;
+ holidaySelect.replaceChildren(new Option('កំពុងផ្ទុកប្រតិទិន...',''));
+ holidayStatus.textContent=`កំពុងស្វែងរកថ្ងៃបុណ្យសម្រាប់ឆ្នាំ ${year}...`;
+ try{
+  const response=await fetch(`https://date.nager.at/api/v3/publicholidays/${encodeURIComponent(year)}/KH`);
+  if(!response.ok)throw new Error(`Calendar request failed (${response.status})`);
+  const holidays=await response.json();
+  if(!Array.isArray(holidays))throw new Error('The calendar response was not a holiday list.');
+  holidayGroups=groupHolidays(holidays);
+  holidaySelect.replaceChildren(new Option('— ជ្រើសរើសថ្ងៃបុណ្យ —',''));
+  holidayGroups.forEach((group,index)=>holidaySelect.add(new Option(holidayLabel(group),String(index))));
+  holidaySelect.disabled=holidayGroups.length===0;
+  holidayStatus.textContent=holidayGroups.length
+   ?`បានរកឃើញថ្ងៃបុណ្យ ${holidayGroups.length} ប្រភេទ។ ជ្រើសរើសមួយដើម្បីបំពេញកាលបរិច្ឆេទស្វ័យប្រវត្តិ។`
+   :`មិនមានទិន្នន័យថ្ងៃបុណ្យសម្រាប់ឆ្នាំ ${year} ទេ។ សូមជ្រើសឆ្នាំផ្សេង ឬបញ្ចូលព័ត៌មានដោយដៃ។`;
+ }catch(error){
+  holidayGroups=[];
+  holidaySelect.replaceChildren(new Option('មិនអាចផ្ទុកប្រតិទិនបាន',''));
+  holidayStatus.textContent=`មិនអាចផ្ទុកថ្ងៃបុណ្យបានទេ៖ ${error.message} សូមពិនិត្យការភ្ជាប់អ៊ីនធឺណិត ហើយសាកល្បងម្ដងទៀត។`;
+ }
+}
+
+function addIsoDays(isoDate,days){
+ const date=new Date(`${isoDate}T00:00:00Z`);
+ date.setUTCDate(date.getUTCDate()+days);
+ return date.toISOString().slice(0,10);
+}
+
+function getSignDate(holidayStartDate){
+ let signDate=addIsoDays(holidayStartDate,-1);
+ const weekday=new Date(`${signDate}T00:00:00Z`).getUTCDay();
+ if(weekday===0)signDate=addIsoDays(signDate,-2);
+ else if(weekday===6)signDate=addIsoDays(signDate,-1);
+ return signDate;
+}
+
+function getResumeDate(holidayEndDate){
+ const weekday=new Date(`${holidayEndDate}T00:00:00Z`).getUTCDay();
+ return addIsoDays(holidayEndDate,weekday===5?3:1);
+}
+
+function formatEnglishDate(isoDate){
+ return new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})
+  .format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+function formatKhmerNoticeDate(calendar,date){
+ const result=calendar.toKhmerLunarDate(date);
+ return `${result.lunarDateText.replaceAll('ពុទ្ធសករាជ','ព.ស.')} ត្រូវនឹង${result.gregorianDateText}`;
+}
+
+function renderKhmerHolidayDate(node,value){
+ const text=String(value).replaceAll('ពុទ្ធសករាជ','ព.ស.');
+ const digits='[០-៩\\d]+';
+ const weekdays='អាទិត្យ|ចន្ទ|អង្គារ|ពុធ|ព្រហស្បតិ៍|សុក្រ|សៅរ៍';
+ const month='[\\u1780-\\u17FF]+';
+ const pattern=new RegExp(`(?<weekdayDate>(?:${weekdays})\\s+(?:${digits}(?:រោច|កើត)|ទី\\s*${digits}(?:-${digits})?))|(?:ឆ្នាំ)?(?<era>[\\u1780-\\u17FF]+\\s+អដ្ឋស័ក)|ខែ(?<month>${month})|ថ្ងៃទី(?<day>${digits})|ឆ្នាំ(?<year>${digits})|ព\\.ស\\.(?<eraSpace>\\s*)(?<eraYear>${digits})`,'g');
+ let cursor=0;
+ for(const match of text.matchAll(pattern)){
+  node.append(document.createTextNode(text.slice(cursor,match.index)));
+  const {weekdayDate,era,month,day,year,eraSpace,eraYear}=match.groups;
+  if(weekdayDate){
+   appendStrong(weekdayDate);
+  }else if(era){
+   if(match[0].startsWith('ឆ្នាំ'))node.append(document.createTextNode('ឆ្នាំ'));
+   appendStrong(era);
+  }else if(month){
+   node.append(document.createTextNode('ខែ'));
+   appendStrong(month);
+  }else if(day){
+   node.append(document.createTextNode('ថ្ងៃទី'));
+   appendStrong(day);
+  }else if(year){
+   node.append(document.createTextNode('ឆ្នាំ'));
+   appendStrong(year);
+  }else if(eraYear){
+   node.append(document.createTextNode(`ព.ស.${eraSpace}`));
+   appendStrong(eraYear);
+  }else{
+   appendStrong(match[0]);
+  }
+  cursor=match.index+match[0].length;
+ }
+ node.append(document.createTextNode(text.slice(cursor)));
+
+ function appendStrong(part){
+  const strong=document.createElement('strong');
+  strong.textContent=part;
+  node.append(strong);
+ }
+}
+
+function khmerDigits(value){
+ return String(value).replace(/\d/g,digit=>'០១២៣៤៥៦៧៨៩'[Number(digit)]);
+}
+
+function formatKhmerHolidayRange(startIso,endIso){
+ const weekdays=['អាទិត្យ','ចន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
+ const months=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+ const start=new Date(`${startIso}T00:00:00Z`);
+ const end=new Date(`${endIso}T00:00:00Z`);
+ if(Number.isNaN(start.getTime())||Number.isNaN(end.getTime()))throw new Error('Invalid holiday date range.');
+ const [startYear,startMonth,startDay]=[start.getUTCFullYear(),start.getUTCMonth(),start.getUTCDate()];
+ const [endYear,endMonth,endDay]=[end.getUTCFullYear(),end.getUTCMonth(),end.getUTCDate()];
+ let dateRange;
+ if(startYear===endYear&&startMonth===endMonth){
+  dateRange=`ទី ${khmerDigits(startDay)}-${khmerDigits(endDay)} ខែ${months[startMonth]} ឆ្នាំ${khmerDigits(startYear)}`;
+ }else if(startYear===endYear){
+  dateRange=`ទី ${khmerDigits(startDay)} ខែ${months[startMonth]} ដល់ថ្ងៃទី ${khmerDigits(endDay)} ខែ${months[endMonth]} ឆ្នាំ${khmerDigits(endYear)}`;
+ }else{
+  dateRange=`ទី ${khmerDigits(startDay)} ខែ${months[startMonth]} ឆ្នាំ${khmerDigits(startYear)} ដល់ថ្ងៃទី ${khmerDigits(endDay)} ខែ${months[endMonth]} ឆ្នាំ${khmerDigits(endYear)}`;
+ }
+ return `ថ្ងៃ${weekdays[start.getUTCDay()]} ${dateRange}`;
+}
+
+function dayCountText(count,locale){
+ const english={1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten'};
+ const khmer={1:'មួយ',2:'ពីរ',3:'បី',4:'បួន',5:'ប្រាំ',6:'ប្រាំមួយ',7:'ប្រាំពីរ',8:'ប្រាំបី',9:'ប្រាំបួន',10:'ដប់'};
+ if(locale==='en')return `${english[count]||count} ${count===1?'day':'days'}`;
+ return `${khmerDigits(count)}${khmer[count]?`(${khmer[count]})`:''}ថ្ងៃ`;
+}
+
+async function applyHoliday(group){
+ holidayStatus.textContent='កំពុងគណនាកាលបរិច្ឆេទចន្ទគតិ...';
+ try{
+  const calendar=await import('https://cdn.jsdelivr.net/npm/khmer-chhankitek-calendar@1.2.2/+esm');
+  const firstKhmerDate=formatKhmerNoticeDate(calendar,group.startDate);
+  const days=Math.round((Date.parse(`${group.endDate}T00:00:00Z`)-Date.parse(`${group.startDate}T00:00:00Z`))/86400000)+1;
+  const leaveKh=group.startDate===group.endDate
+   ?firstKhmerDate
+   :formatKhmerHolidayRange(group.startDate,group.endDate);
+  const leaveEn=group.startDate===group.endDate
+   ?formatEnglishDate(group.startDate)
+   :`${formatEnglishDate(group.startDate)} to ${formatEnglishDate(group.endDate)}`;
+  const returnDate=getResumeDate(group.endDate);
+  const issueDate=calendar.toKhmerLunarDate(getSignDate(group.startDate));
+  const values={
+   eventKh:group.localName,
+   eventEn:group.name,
+   daysKh:dayCountText(days,'km'),
+   daysEn:dayCountText(days,'en'),
+   leaveKh,
+   leaveEn,
+   resumeKh:formatKhmerNoticeDate(calendar,returnDate),
+   resumeEn:formatEnglishDate(returnDate),
+   issueDate:`${issueDate.lunarDateText.replaceAll('ពុទ្ធសករាជ','ព.ស.')}\nត្រូវនឹង${issueDate.gregorianDateText}`
+  };
+  formFields.forEach(field=>{
+   if(Object.hasOwn(values,field.dataset.key))field.value=values[field.dataset.key];
+  });
+  render();
+  holidayStatus.textContent=`បានបំពេញថ្ងៃ ${days} ថ្ងៃ រួមទាំងកាលបរិច្ឆេទចន្ទគតិខ្មែរ។ សូមផ្ទៀងផ្ទាត់មុនបោះពុម្ព។`;
+ }catch(error){
+  holidayStatus.textContent=`មិនអាចគណនាកាលបរិច្ឆេទខ្មែរបានទេ៖ ${error.message} សូមបញ្ចូលកាលបរិច្ឆេទដោយដៃ។`;
+ }
+}
+
+function clampStamp(value,min,max){
+ return Math.min(Math.max(value,min),max);
+}
+
+function updateStampStyles(item,element){
+ element.style.left=`${item.x*100}%`;
+ element.style.top=`${item.y*100}%`;
+ element.style.width=`${item.width*100}%`;
+ element.style.height=`${item.height*100}%`;
+ element.style.zIndex=String(item.z);
+}
+
+function moveStamp(item,deltaX,deltaY,page){
+ const bounds=page.getBoundingClientRect();
+ item.x=clampStamp(item.x+deltaX/bounds.width,0,1-item.width);
+ item.y=clampStamp(item.y+deltaY/bounds.height,0,1-item.height);
+}
+
+function resizeStamp(item,width,page){
+ const bounds=page.getBoundingClientRect();
+ const heightPerWidth=bounds.width/(item.aspectRatio*bounds.height);
+ const maxWidth=Math.min(.8,1-item.x,(1-item.y)/heightPerWidth);
+ item.width=clampStamp(width,Math.min(.06,maxWidth),maxWidth);
+ item.height=item.width*heightPerWidth;
+}
+
+function startStampPointer(event,item,element,page,mode){
+ event.preventDefault();
+ event.stopPropagation();
+ const pointerTarget=event.target;
+ pointerTarget.setPointerCapture(event.pointerId);
+ const startX=event.clientX;
+ const startY=event.clientY;
+ const startWidth=item.width;
+ const startItemX=item.x;
+ const startItemY=item.y;
+ const onMove=moveEvent=>{
+  if(mode==='move'){
+   const bounds=page.getBoundingClientRect();
+   item.x=clampStamp(startItemX+(moveEvent.clientX-startX)/bounds.width,0,1-item.width);
+   item.y=clampStamp(startItemY+(moveEvent.clientY-startY)/bounds.height,0,1-item.height);
+  }else{
+   const bounds=page.getBoundingClientRect();
+   const horizontalDelta=moveEvent.clientX-startX;
+   const verticalDelta=(moveEvent.clientY-startY)*item.aspectRatio;
+   const widthDelta=Math.abs(horizontalDelta)>Math.abs(verticalDelta)?horizontalDelta:verticalDelta;
+   resizeStamp(item,startWidth+widthDelta/bounds.width,page);
+  }
+  updateStampStyles(item,element);
+ };
+ const onEnd=endEvent=>{
+  if(endEvent.pointerId!==event.pointerId)return;
+  element.removeEventListener('pointermove',onMove);
+  element.removeEventListener('pointerup',onEnd);
+  element.removeEventListener('pointercancel',onEnd);
+ };
+ element.addEventListener('pointermove',onMove);
+ element.addEventListener('pointerup',onEnd);
+ element.addEventListener('pointercancel',onEnd);
+};
+
+function renderStampImages(page){
+ stampImages.forEach(item=>{
+  const element=document.createElement('div');
+  element.className='stamp-overlay';
+  element.tabIndex=0;
+  element.setAttribute('role','group');
+  element.setAttribute('aria-label',`រូបភាព ${item.name} — ប្រើព្រួញដើម្បីផ្លាស់ទី`);
+  updateStampStyles(item,element);
+
+  const image=document.createElement('img');
+  image.className='stamp-image';
+  image.src=item.src;
+  image.alt=item.name;
+  image.draggable=false;
+  element.append(image);
+
+  const removeButton=document.createElement('button');
+  removeButton.className='stamp-controls stamp-remove';
+  removeButton.type='button';
+  removeButton.textContent='×';
+  removeButton.setAttribute('aria-label',`លុបរូបភាព ${item.name}`);
+  removeButton.addEventListener('click',event=>{
+   event.stopPropagation();
+   stampImages.splice(stampImages.indexOf(item),1);
+   render();
+  });
+  element.append(removeButton);
+
+  const resizeButton=document.createElement('button');
+  resizeButton.className='stamp-controls stamp-resize';
+  resizeButton.type='button';
+  resizeButton.setAttribute('aria-label',`ប្តូរទំហំរូបភាព ${item.name}`);
+  resizeButton.title='អូសដើម្បីប្តូរទំហំ';
+  resizeButton.addEventListener('pointerdown',event=>startStampPointer(event,item,element,page,'resize'));
+  resizeButton.addEventListener('keydown',event=>{
+   const adjustment=event.shiftKey?.02:.005;
+   if(event.key==='ArrowRight'||event.key==='ArrowUp'){
+    event.preventDefault();
+    resizeStamp(item,item.width+adjustment,page);
+    updateStampStyles(item,element);
+   }else if(event.key==='ArrowLeft'||event.key==='ArrowDown'){
+    event.preventDefault();
+    resizeStamp(item,item.width-adjustment,page);
+    updateStampStyles(item,element);
+   }
+  });
+  element.append(resizeButton);
+
+  element.addEventListener('pointerdown',event=>{
+   if(event.target.closest('.stamp-controls'))return;
+   const nextZ=Math.max(5,...stampImages.map(imageItem=>imageItem.z))+1;
+   item.z=nextZ;
+   updateStampStyles(item,element);
+   startStampPointer(event,item,element,page,'move');
+  });
+  element.addEventListener('keydown',event=>{
+   if(event.target!==element)return;
+   const adjustment=event.shiftKey?.02:.005;
+   const movements={ArrowUp:[0,-adjustment],ArrowDown:[0,adjustment],ArrowLeft:[-adjustment,0],ArrowRight:[adjustment,0]};
+   const movement=movements[event.key];
+   if(!movement)return;
+   event.preventDefault();
+   moveStamp(item,movement[0]*page.getBoundingClientRect().width,movement[1]*page.getBoundingClientRect().height,page);
+   updateStampStyles(item,element);
+  });
+  page.append(element);
+ });
+}
+
+function readStampFile(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.addEventListener('load',()=>{
+   if(typeof reader.result==='string')resolve(reader.result);
+   else reject(new Error('មិនអាចអានឯកសាររូបភាពបានទេ។'));
+  });
+  reader.addEventListener('error',()=>reject(reader.error||new Error('មិនអាចអានឯកសាររូបភាពបានទេ។')));
+  reader.readAsDataURL(file);
+ });
+}
+
+function getStampAspectRatio(source){
+ return new Promise((resolve,reject)=>{
+  const image=new Image();
+  image.addEventListener('load',()=>{
+   if(image.naturalWidth&&image.naturalHeight)resolve(image.naturalWidth/image.naturalHeight);
+   else reject(new Error('ឯកសាររូបភាពមិនមានទំហំត្រឹមត្រូវទេ។'));
+  });
+  image.addEventListener('error',()=>reject(new Error('មិនអាចបើកឯកសាររូបភាពនេះបានទេ។')));
+  image.src=source;
+ });
+}
+
+async function addStampFiles(files){
+ let added=0;
+ const errors=[];
+ for(const file of files){
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)){
+   errors.push(`${file.name}: សូមប្រើឯកសារ PNG, JPG ឬ WebP។`);
+   continue;
+  }
+  try{
+   const source=await readStampFile(file);
+   const aspectRatio=await getStampAspectRatio(source);
+   const x=.64;
+   const y=.7;
+   const width=Math.min(.23,1-x,aspectRatio*(1-y)/(210/297));
+   const height=width*(210/297)/aspectRatio;
+   stampImages.push({src:source,name:file.name,aspectRatio,x,y,width,height,z:5+stampImages.length});
+   added++;
+  }catch(error){
+   errors.push(`${file.name}: ${error.message}`);
+  }
+ }
+ render();
+ stampStatus.textContent=[
+  added?`បានបន្ថែមរូបភាព ${added}។ អាចអូសរូបភាព ប្តូរទំហំ ឬលុបវាបាន។`:'',
+  errors.length?`មានបញ្ហា៖ ${errors.join(' ')}`:''
+ ].filter(Boolean).join(' ');
+}
+
+function createHolidayNotice(values={}){
+ const page=$('#noticeTemplate').content.firstElementChild.cloneNode(true);
+ const data={...DEFAULTS,...values};
+ if(!['current','takeo'].includes(data.footerVariant))throw new Error(`Unsupported footer variant: ${data.footerVariant}`);
+ page.querySelectorAll('[data-footer]').forEach(node=>{
+  node.hidden=node.dataset.footer!==data.footerVariant;
+ });
+ page.querySelectorAll('[data-field]').forEach(node=>{
+  const value=data[node.dataset.field]??'';
+ if(node.dataset.field==='number'&&String(value).includes('/')){
+  const [firstNumber,...remainingNumbers]=String(value).split('/');
+  const primary=document.createElement('span');
+  primary.textContent=firstNumber;
+  const secondary=document.createElement('span');
+  secondary.className='notice-number-secondary';
+  secondary.textContent=remainingNumbers.join('/');
+  node.replaceChildren(primary,document.createTextNode('/'),secondary);
+  return;
+ }
+  if(node.dataset.field==='issueDate'){
+   const [lunarDate='',...gregorianDate]=String(value).split(/\r?\n/);
+   const lunarLine=document.createElement('span');
+   lunarLine.className='issue-date-lunar';
+   lunarLine.textContent=lunarDate;
+   const gregorianLine=document.createElement('span');
+   gregorianLine.className='issue-date-gregorian';
+   const gregorianText=document.createElement('span');
+   gregorianText.textContent=gregorianDate.join(' ').replace(/^ត្រូវនឹង\s*/,'');
+   const schoolName=document.createElement('span');
+   schoolName.className='signature-school';
+   schoolName.textContent='សាលាឧត្តមវិជ្ជា,';
+   gregorianLine.append(schoolName,gregorianText);
+   node.replaceChildren(lunarLine,gregorianLine);
+   return;
+  }
+  if(node.dataset.field==='leaveKh'){
+   renderKhmerHolidayDate(node,value);
+   return;
+  }
+  node.textContent=value;
+ });
+ renderStampImages(page);
+ return page;
+}
+window.createHolidayNotice=createHolidayNotice;
+
+function render(){
+ const values=Object.fromEntries(formFields.map(field=>[field.dataset.key,field.value]));
+ $('#preview').replaceChildren(createHolidayNotice(values));
+}
+formFields.forEach(field=>field.addEventListener(field instanceof HTMLSelectElement?'change':'input',render));
+$('#reset').addEventListener('click',()=>{
+ formFields.forEach(field=>{field.value=DEFAULTS[field.dataset.key]});
+ render();
+});
+$('#print').addEventListener('click',()=>window.print());
+exportImageButton.addEventListener('click',async()=>{
+ exportImageButton.disabled=true;
+ exportStatus.textContent='កំពុងបង្កើតរូបភាព PNG...';
+ let exportPage;
+ let exportHost;
+ let filterDefinitions;
+ let downloadUrl;
+ let downloadStarted=false;
+ try{
+  await document.fonts.ready;
+  const {toBlob}=await import('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/+esm');
+  exportPage=$('.notice-page').cloneNode(true);
+  exportPage.classList.add('exporting');
+  filterDefinitions=document.querySelector('svg[aria-hidden="true"]').cloneNode(true);
+  exportPage.prepend(filterDefinitions);
+  exportHost=document.createElement('div');
+  exportHost.setAttribute('aria-hidden','true');
+  Object.assign(exportHost.style,{position:'fixed',left:'0',top:'0',width:'210mm',height:'297mm',opacity:'0',pointerEvents:'none',zIndex:'-1',overflow:'hidden'});
+  exportHost.append(exportPage);
+  document.body.append(exportHost);
+  await Promise.all([...exportPage.querySelectorAll('img')].map(image=>image.decode()));
+  const imageBlob=await toBlob(exportPage,{pixelRatio:2,backgroundColor:'#fff',cacheBust:true,skipFonts:true});
+  if(!imageBlob)throw new Error('PNG rendering returned no image data.');
+  downloadUrl=URL.createObjectURL(imageBlob);
+  const download=document.createElement('a');
+  download.href=downloadUrl;
+  download.download='holiday-notice.png';
+  document.body.append(download);
+  download.click();
+  download.remove();
+  downloadStarted=true;
+  setTimeout(()=>URL.revokeObjectURL(downloadUrl),60000);
+  exportStatus.textContent='បានទាញយកសេចក្តីជូនដំណឹងជា PNG រួចរាល់។';
+ }catch(error){
+  exportStatus.textContent=`មិនអាចបង្កើតរូបភាពបានទេ៖ ${error.message}`;
+ }finally{
+  exportHost?.remove();
+  if(downloadUrl&&!downloadStarted)URL.revokeObjectURL(downloadUrl);
+  exportImageButton.disabled=false;
+ }
+});
+stampUpload.addEventListener('change',async()=>{
+ const files=[...stampUpload.files];
+ if(!files.length)return;
+ await addStampFiles(files);
+ stampUpload.value='';
+});
+formFields.forEach(field=>{field.value=DEFAULTS[field.dataset.key]});
+render();
+populateHolidayYears();
+holidayYear.addEventListener('change',()=>loadHolidayCalendar(holidayYear.value));
+holidaySelect.addEventListener('change',()=>{
+ const group=holidayGroups[Number(holidaySelect.value)];
+ if(group)applyHoliday(group);
+});
+loadHolidayCalendar(holidayYear.value);
+</script>
+</body>
+</html>
